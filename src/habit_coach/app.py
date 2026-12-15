@@ -1,7 +1,6 @@
 import sys
 from datetime import date, timedelta
 from pathlib import Path
-from habit_coach.demo import seed_demo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -11,6 +10,7 @@ from habit_coach.analytics import current_streak, longest_streak, completion_rat
 from habit_coach.database import (
     get_connection, init_db, add_habit, log_habit, list_habits, get_logs,
 )
+from habit_coach.demo import seed_demo
 from habit_coach.report import build_stats, template_report
 
 st.set_page_config(page_title="Habit Coach", page_icon="✅")
@@ -49,6 +49,7 @@ today = date.today()
 for h in habits:
     logs = get_logs(conn, h["id"])
     done_days = [row["day"] for row in logs]
+    minutes_by_day = {row["day"]: row["minutes"] for row in logs}
     done_today = today.isoformat() in done_days
 
     col1, col2, col3 = st.columns([3, 2, 2])
@@ -56,12 +57,15 @@ for h in habits:
     col2.write(f"🔥 Seri: {current_streak(done_days)} gün")
 
     if h["kind"] == "study":
+        saved = minutes_by_day.get(today.isoformat(), 0)
         minutes = col3.number_input(
-            "Dakika", min_value=0, step=5, key=f"min_{h['id']}", label_visibility="collapsed"
+            "Dakika", min_value=0, step=5, value=saved,
+            key=f"min_{h['id']}", label_visibility="collapsed",
         )
         if col3.button("Kaydet", key=f"save_{h['id']}"):
             log_habit(conn, h["id"], today.isoformat(), minutes)
             st.rerun()
+        col3.caption(f"Bugün kayıtlı: {saved} dk")
     else:
         if done_today:
             col3.success("Yapıldı ✓")
@@ -75,6 +79,10 @@ for h in habits:
     done_days = [row["day"] for row in get_logs(conn, h["id"])]
     rate = completion_rate(done_days, today - timedelta(days=29), today)
     st.write(f"**{h['name']}**: %{rate * 100:.0f} tamamlama, en uzun seri {longest_streak(done_days)} gün")
+    if h["kind"] == "study":
+        week_start = (today - timedelta(days=6)).isoformat()
+        total = sum(r["minutes"] for r in get_logs(conn, h["id"]) if r["day"] >= week_start)
+        st.caption(f"Son 7 gün toplam: {total} dk")
     st.progress(rate)
 # --- Haftalık rapor ---
 st.subheader("Haftalık rapor")
