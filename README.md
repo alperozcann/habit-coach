@@ -14,6 +14,7 @@ oranı hesaplayan küçük bir Python uygulaması.
 - Son 30 gün tamamlama oranı
 - SQLite ile yerel veri saklama
 - pytest ile test edilmiş analiz katmanı
+- Haftalık rapor (en düzenli gün, en iyi ve en zayıf alışkanlık)
 
 ## Kurulum
 
