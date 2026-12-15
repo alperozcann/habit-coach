@@ -1,6 +1,7 @@
 import sys
 from datetime import date, timedelta
 from pathlib import Path
+from habit_coach.report import build_stats, template_report
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -71,3 +72,10 @@ for h in habits:
     rate = completion_rate(done_days, today - timedelta(days=29), today)
     st.write(f"**{h['name']}**: %{rate * 100:.0f} tamamlama, en uzun seri {longest_streak(done_days)} gün")
     st.progress(rate)
+# --- Haftalık rapor ---
+st.subheader("Haftalık rapor")
+stats = [
+    build_stats(h["name"], [row["day"] for row in get_logs(conn, h["id"])])
+    for h in habits
+]
+st.markdown(template_report(stats))
