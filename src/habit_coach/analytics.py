@@ -1,3 +1,4 @@
+from collections import Counter
 from datetime import date, timedelta
 
 
@@ -55,3 +56,8 @@ def completion_rate(days, start, end):
 def best_weekday(days):
     """En çok yapılan haftanın gününü döndürür (0=Pazartesi ... 6=Pazar).
     Hiç kayıt yoksa None döndürür."""
+    ordered = _to_dates(days)
+    if not ordered:
+        return None
+    counts = Counter(d.weekday() for d in ordered)
+    return counts.most_common(1)[0][0]
