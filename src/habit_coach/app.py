@@ -1,7 +1,6 @@
 import sys
 from datetime import date, timedelta
 from pathlib import Path
-from habit_coach.report import build_stats, template_report
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -11,6 +10,7 @@ from habit_coach.analytics import current_streak, longest_streak, completion_rat
 from habit_coach.database import (
     get_connection, init_db, add_habit, log_habit, list_habits, get_logs,
 )
+from habit_coach.report import build_stats, template_report
 
 st.set_page_config(page_title="Habit Coach", page_icon="✅")
 st.title("✅ Habit Coach")
