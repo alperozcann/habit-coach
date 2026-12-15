@@ -1,6 +1,7 @@
 import sys
 from datetime import date, timedelta
 from pathlib import Path
+from habit_coach.demo import seed_demo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -37,6 +38,9 @@ habits = list_habits(conn)
 
 if not habits:
     st.info("Başlamak için soldan bir alışkanlık ekle.")
+    if st.button("Demo verisi yükle"):
+        seed_demo(conn)
+        st.rerun()
     st.stop()
 
 # --- Bugünü işaretle ---

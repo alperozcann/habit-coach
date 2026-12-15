@@ -1,6 +1,7 @@
 # Habit Coach
 
 ![Tests](https://github.com/alperozcann/habit-coach/actions/workflows/tests.yml/badge.svg)
+**[Canlı demo](https://habit-coach-z5o785u88cwhx7ipp5r4c6.streamlit.app)**
 
 Alışkanlıklarını ve ders çalışma sürelerini takip eden, seri (streak) ve tamamlama
 oranı hesaplayan küçük bir Python uygulaması.
