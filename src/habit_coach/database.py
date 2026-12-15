@@ -40,3 +40,16 @@ def log_habit(conn, habit_id, day=None, minutes=0):
         (habit_id, day, minutes),
     )
     conn.commit()
+
+
+def list_habits(conn):
+    """Tüm alışkanlıkları döndürür."""
+    return conn.execute("SELECT * FROM habits ORDER BY id").fetchall()
+
+
+def get_logs(conn, habit_id):
+    """Bir alışkanlığın tüm kayıtlarını tarihe göre eskiden yeniye döndürür."""
+    return conn.execute(
+        "SELECT * FROM logs WHERE habit_id = ? ORDER BY day",
+        (habit_id,),
+    ).fetchall()
