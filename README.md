@@ -1,5 +1,7 @@
 # Habit Coach
 
+![Tests](https://github.com/alperozcann/habit-coach/actions/workflows/tests.yml/badge.svg)
+
 Alışkanlıklarını ve ders çalışma sürelerini takip eden, seri (streak) ve tamamlama
 oranı hesaplayan küçük bir Python uygulaması.
 
