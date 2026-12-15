@@ -52,3 +52,6 @@ def completion_rate(days, start, end):
         return 0.0
     done = [d for d in _to_dates(days) if start <= d <= end]
     return len(done) / total
+def best_weekday(days):
+    """En çok yapılan haftanın gününü döndürür (0=Pazartesi ... 6=Pazar).
+    Hiç kayıt yoksa None döndürür."""
